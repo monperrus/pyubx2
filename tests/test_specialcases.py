@@ -482,6 +482,43 @@ class SpecialTest(unittest.TestCase):
             )
 
 
+    def testCFGPM2V1SET(self):  # version 1 is the 44-byte layout (protocols 15 to 23.01)
+        msg = UBXMessage(
+            "CFG",
+            "CFG-PM2",
+            SET,
+            version=1,
+            operationMode=1,
+            updateEPH=1,
+            waitTimeFix=1,
+            updatePeriod=5000,
+            searchPeriod=10000,
+        )
+        self.assertEqual(
+            msg.serialize(),
+            bytes.fromhex(
+                "b562063b2c00010000000014020088130000102700000000000000000000"
+                "000000000000000000000000000000000000000056d3"
+            ),
+        )
+
+    def testCFGPM2V1GET(self):
+        res = UBXReader.parse(
+            bytes.fromhex(
+                "b562063b2c00010000000014020088130000102700000000000000000000"
+                "000000000000000000000000000000000000000056d3"
+            )
+        )
+        self.assertEqual(
+            str(res),
+            "<UBX(CFG-PM2, version=1, reserved0=0, maxStartupStateDur=0, reserved1=0, extintSel=0, extintWake=0, extintBackup=0, limitPeakCurr=0, waitTimeFix=1, updateRTC=0, updateEPH=1, doNotEnterOff=0, operationMode=1, updatePeriod=5000, searchPeriod=10000, gridOffset=0, onTime=0, minAcqTime=0, reserved2=0)>",
+        )
+
+    def testCFGPM2V2SET(self):  # version 2 keeps the 48-byte layout
+        msg = UBXMessage("CFG", "CFG-PM2", SET, version=2, operationMode=1)
+        self.assertEqual(len(msg.payload), 48)
+        self.assertEqual(UBXReader.parse(msg.serialize()).operationMode, 1)
+
 if __name__ == "__main__":
     # import sys;sys.argv = ['', 'Test.testName']
     unittest.main()

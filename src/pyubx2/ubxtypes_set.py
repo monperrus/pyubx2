@@ -285,6 +285,7 @@ UBX_PAYLOADS_SET = {
         ),
     },
     "CFG-PM2": UBX_GET["CFG-PM2"],
+    "CFG-PM2-V1": UBX_GET["CFG-PM2-V1"],
     "CFG-PMS": UBX_GET["CFG-PMS"],
     "CFG-PRT": UBX_GET["CFG-PRT"],
     "CFG-PWR": UBX_GET["CFG-PWR"],

@@ -1,5 +1,9 @@
 # pyubx2 Release Notes
 
+### Unreleased
+
+1. CFG-PM2 version 1 (deprecated, protocols 15 to 23.01) is 44 bytes: built with `version=1`, or parsed from a 44-byte payload, it now uses its own definition (no `optTarget`, `extintInactive`, `extintInactivityMs`). Previously `version=1` produced the 48-byte version 2 layout, which a protocol 18 receiver (M8, SPG 3.01) rejects with ACK-NAK.
+
 ### RELEASE 1.4.1
 
 1. Cater for alternative MON-RF payload definition e.g. F9R HPS 1.30 (20-byte repeating group rather than 24-byte). Fixes #216

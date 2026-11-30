@@ -145,6 +145,27 @@ def get_rxmrlm_dict(**kwargs) -> dict:
     return UBX_PAYLOADS_GET["RXM-RLM-L"]  # long
 
 
+def get_cfgpm2_dict(**kwargs) -> dict:
+    """
+    Select appropriate CFG-PM2 payload definition: the deprecated version 1
+    (44 bytes, protocols 15 to 23.01) by payload length, or by 'version'
+    keyword when the message is built from attributes; otherwise the
+    48-byte definition.
+
+    :param kwargs: optional payload key/value pairs
+    :return: dictionary representing payload definition
+    :rtype: dict
+
+    """
+
+    if "payload" in kwargs:
+        if len(kwargs["payload"]) == 44:
+            return UBX_PAYLOADS_GET["CFG-PM2-V1"]
+    elif kwargs.get("version", 0) == 1:
+        return UBX_PAYLOADS_GET["CFG-PM2-V1"]
+    return UBX_PAYLOADS_GET["CFG-PM2"]
+
+
 def get_cfgnmea_dict(**kwargs) -> dict:
     """
     Select appropriate payload definition version for older
@@ -373,6 +394,7 @@ VARIANTS = {
         b"\x02\x41": get_rxmpmreq_dict,  # RXM-PMREQ
         b"\x0d\x15": get_timvcocal_dict,  # TIM-VCOCAL
         b"\x06\x06": get_cfgdat_dict,  # CFG-DAT
+        b"\x06\x3b": get_cfgpm2_dict,  # CFG-PM2
     },
     GET: {
         b"\x0b\x32": get_alpsrv_dict,  # AID-ALPSRV
@@ -383,6 +405,7 @@ VARIANTS = {
         b"\x02\x72": get_rxmpmp_dict,  # RXM-PMP
         b"\x02\x59": get_rxmrlm_dict,  # RXM-RLM
         b"\x06\x17": get_cfgnmea_dict,  # CFG-NMEA
+        b"\x06\x3b": get_cfgpm2_dict,  # CFG-PM2
         b"\x01\x60": get_aopstatus_dict,  # NAV-AOPSTATUS
         b"\x01\x45": get_daheading_dict,  # NAV-DAHEADING
         b"\x01\x3c": get_relposned_dict,  # NAV-RELPOSNED
